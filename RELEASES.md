@@ -6237,3 +6237,13 @@ Based on:
 - [python v0.50.41] .
 ### Releases
 - [PyPI v0.50.41] https://pypi.org/project/syllable-sdk/0.50.41 - .
+
+## 2026-11-29 08:25:54
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.0 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.50.42] .
+### Releases
+- [PyPI v0.50.42] https://pypi.org/project/syllable-sdk/0.50.42 - .
