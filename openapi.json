@@ -10312,6 +10312,34 @@
               }
             }
           },
+          "202": {
+            "description": "The session exists in this sub-organization, but its details are not yet available. Retry with bounded backoff, honoring Retry-After.",
+            "headers": {
+              "Retry-After": {
+                "description": "Minimum seconds to wait before requesting the session again.",
+                "schema": {
+                  "type": "integer",
+                  "example": 2
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionNotYetAvailableResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session in this sub-organization."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -37467,6 +37495,37 @@
           "timestamp"
         ],
         "title": "SessionMessage"
+      },
+      "SessionNotYetAvailableResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "const": "SESSION_NOT_YET_AVAILABLE",
+            "title": "Code",
+            "default": "SESSION_NOT_YET_AVAILABLE"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": "Session details are still processing. Retry after the indicated delay."
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Retry After Seconds",
+            "description": "Minimum retry delay, matching Retry-After. Included for CLI/script callers that retain the JSON body but not response headers.",
+            "default": 2
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "SessionNotYetAvailableResponse"
       },
       "SessionProperties": {
         "type": "string",
