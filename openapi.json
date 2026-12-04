@@ -2014,6 +2014,108 @@
         }
       }
     },
+    "/api/v1/channels/twilio/{channel_id}/sms-setup": {
+      "get": {
+        "tags": [
+          "channels.twilio.numbers"
+        ],
+        "summary": "Sms Setup Options",
+        "operationId": "channels_twilio_sms_setup_options",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Channel Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsSetupOptions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "channels.twilio.numbers"
+        ],
+        "summary": "Sms Setup",
+        "operationId": "channels_twilio_sms_setup",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Channel Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmsSetupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmsSetupResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/agents/test/messages": {
       "post": {
         "tags": [
@@ -11343,7 +11445,7 @@
           "channels.targets"
         ],
         "summary": "Available Targets List",
-        "description": "List the available phone numbers",
+        "description": "List available phone numbers. With target_mode, other modes remain independently assignable.\n\nOmitting target_mode preserves the original behavior of excluding every assigned number.",
         "operationId": "available_targets",
         "security": [
           {
@@ -11528,6 +11630,24 @@
               "title": "End Datetime"
             },
             "description": "The end datetime for filtering results"
+          },
+          {
+            "name": "target_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TargetModes"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exclude assignments in this mode only. Omit to exclude all assigned numbers.",
+              "title": "Target Mode"
+            },
+            "description": "Exclude assignments in this mode only. Omit to exclude all assigned numbers."
           }
         ],
         "responses": {
@@ -18540,7 +18660,7 @@
           "target"
         ],
         "title": "AvailableTarget",
-        "description": "An available organization-level channel target (i.e., one for which a channel target has not\nbeen created in the current suborg)."
+        "description": "An available organization-level channel target (i.e., one for which a channel target has not\nbeen created in the current suborg for the requested mode)."
       },
       "AvailableTargetProperties": {
         "type": "string",
@@ -38051,6 +38171,315 @@
         ],
         "title": "SipTransport",
         "description": "The transport protocol to use for the SIP endpoint."
+      },
+      "SmsMessagingService": {
+        "properties": {
+          "sid": {
+            "type": "string",
+            "title": "Sid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand_status": {
+            "type": "string",
+            "title": "Brand Status"
+          },
+          "campaign_status": {
+            "type": "string",
+            "title": "Campaign Status"
+          },
+          "registration_ready": {
+            "type": "boolean",
+            "title": "Registration Ready"
+          },
+          "inbound_compatible": {
+            "type": "boolean",
+            "title": "Inbound Compatible"
+          },
+          "purchase_ready": {
+            "type": "boolean",
+            "title": "Purchase Ready",
+            "default": true
+          },
+          "single_sender": {
+            "type": "boolean",
+            "title": "Single Sender",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "sid",
+          "name",
+          "brand_status",
+          "campaign_status",
+          "registration_ready",
+          "inbound_compatible"
+        ],
+        "title": "SmsMessagingService"
+      },
+      "SmsPendingPurchase": {
+        "properties": {
+          "purchase_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Purchase Id"
+          },
+          "phone_number": {
+            "type": "string",
+            "title": "Phone Number"
+          },
+          "area_code": {
+            "type": "string",
+            "title": "Area Code"
+          },
+          "friendly_name": {
+            "type": "string",
+            "title": "Friendly Name"
+          },
+          "messaging_service_sid": {
+            "type": "string",
+            "title": "Messaging Service Sid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchase_id",
+          "phone_number",
+          "area_code",
+          "friendly_name",
+          "messaging_service_sid"
+        ],
+        "title": "SmsPendingPurchase"
+      },
+      "SmsPhoneNumber": {
+        "properties": {
+          "sid": {
+            "type": "string",
+            "title": "Sid"
+          },
+          "phone_number": {
+            "type": "string",
+            "title": "Phone Number"
+          },
+          "friendly_name": {
+            "type": "string",
+            "title": "Friendly Name"
+          },
+          "sms_capable": {
+            "type": "boolean",
+            "title": "Sms Capable"
+          },
+          "inbound_configured": {
+            "type": "boolean",
+            "title": "Inbound Configured"
+          },
+          "messaging_service_sid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Messaging Service Sid"
+          },
+          "sms_target_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Target Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sid",
+          "phone_number",
+          "friendly_name",
+          "sms_capable",
+          "inbound_configured"
+        ],
+        "title": "SmsPhoneNumber"
+      },
+      "SmsSetupOptions": {
+        "properties": {
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/SmsMessagingService"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "numbers": {
+            "items": {
+              "$ref": "#/components/schemas/SmsPhoneNumber"
+            },
+            "type": "array",
+            "title": "Numbers"
+          },
+          "pending_purchase": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SmsPendingPurchase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "services",
+          "numbers"
+        ],
+        "title": "SmsSetupOptions"
+      },
+      "SmsSetupRecovery": {
+        "properties": {
+          "phone_number": {
+            "type": "string",
+            "title": "Phone Number"
+          },
+          "reason": {
+            "type": "string",
+            "const": "service_changed",
+            "title": "Reason",
+            "default": "service_changed"
+          },
+          "ownership_retained": {
+            "type": "boolean",
+            "const": true,
+            "title": "Ownership Retained",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone_number"
+        ],
+        "title": "SmsSetupRecovery"
+      },
+      "SmsSetupRequest": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "existing",
+              "new"
+            ],
+            "title": "Source"
+          },
+          "purchase_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchase Id"
+          },
+          "purchase_action": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "check"
+            ],
+            "title": "Purchase Action",
+            "default": "check"
+          },
+          "phone_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\+1\\d{10}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Number"
+          },
+          "friendly_name": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Friendly Name",
+            "default": ""
+          },
+          "area_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[2-9]\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Code"
+          },
+          "messaging_service_sid": {
+            "type": "string",
+            "pattern": "^MG[0-9a-fA-F]{32}$",
+            "title": "Messaging Service Sid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "messaging_service_sid"
+        ],
+        "title": "SmsSetupRequest"
+      },
+      "SmsSetupResponse": {
+        "properties": {
+          "phone_number": {
+            "type": "string",
+            "title": "Phone Number"
+          },
+          "configuration_ready": {
+            "type": "boolean",
+            "title": "Configuration Ready",
+            "default": false
+          },
+          "blocker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocker"
+          },
+          "setup_recovery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SmsSetupRecovery"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone_number"
+        ],
+        "title": "SmsSetupResponse"
       },
       "StaticToolParameter": {
         "properties": {
