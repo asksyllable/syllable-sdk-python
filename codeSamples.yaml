@@ -760,6 +760,45 @@ actions:
 
                 # Handle response
                 print(res)
+  - target: $["paths"]["/api/v1/channels/twilio/{channel_id}/sms-setup"]["get"]
+    update:
+      x-codeSamples:
+        - lang: python
+          label: Python (SDK)
+          source: |-
+            import os
+            from syllable_sdk import SyllableSDK
+
+
+            with SyllableSDK(
+                api_key_header=os.getenv("SYLLABLESDK_API_KEY_HEADER"),
+            ) as ss_client:
+
+                res = ss_client.channels.twilio.numbers.channels_twilio_sms_setup_options(channel_id=709681)
+
+                # Handle response
+                print(res)
+  - target: $["paths"]["/api/v1/channels/twilio/{channel_id}/sms-setup"]["post"]
+    update:
+      x-codeSamples:
+        - lang: python
+          label: Python (SDK)
+          source: |-
+            import os
+            from syllable_sdk import SyllableSDK, models
+
+
+            with SyllableSDK(
+                api_key_header=os.getenv("SYLLABLESDK_API_KEY_HEADER"),
+            ) as ss_client:
+
+                res = ss_client.channels.twilio.numbers.channels_twilio_sms_setup(channel_id=553163, sms_setup_request={
+                    "source": models.SourceEnum.NEW,
+                    "messaging_service_sid": "<id>",
+                })
+
+                # Handle response
+                print(res)
   - target: $["paths"]["/api/v1/channels/{channel_id}"]["delete"]
     update:
       x-codeSamples:

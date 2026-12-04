@@ -1225,6 +1225,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HTTPValidationError"
+  /api/v1/channels/twilio/{channel_id}/sms-setup:
+    get:
+      tags:
+        - "channels.twilio.numbers"
+      summary: "Sms Setup Options"
+      operationId: "channels_twilio_sms_setup_options"
+      security:
+        - APIKeyHeader: []
+      parameters:
+        - name: "channel_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            title: "Channel Id"
+      responses:
+        "200":
+          description: "Successful Response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SmsSetupOptions"
+        "422":
+          description: "Validation Error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+    post:
+      tags:
+        - "channels.twilio.numbers"
+      summary: "Sms Setup"
+      operationId: "channels_twilio_sms_setup"
+      security:
+        - APIKeyHeader: []
+      parameters:
+        - name: "channel_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            title: "Channel Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SmsSetupRequest"
+      responses:
+        "200":
+          description: "Successful Response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SmsSetupResponse"
+        "422":
+          description: "Validation Error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
   /api/v1/agents/test/messages:
     post:
       tags:
@@ -6302,6 +6363,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Session"
+        "202":
+          description: "The session exists in this sub-organization, but its details are not yet available. Retry with bounded backoff, honoring Retry-After."
+          headers:
+            Retry-After:
+              description: "Minimum seconds to wait before requesting the session again."
+              schema:
+                type: "integer"
+                example: 2
+            Cache-Control:
+              schema:
+                type: "string"
+                example: "no-store"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionNotYetAvailableResponse"
+        "404":
+          description: "No such session in this sub-organization."
         "422":
           description: "Validation Error"
           content:
@@ -6917,7 +6996,7 @@ paths:
       tags:
         - "channels.targets"
       summary: "Available Targets List"
-      description: "List the available phone numbers"
+      description: "List available phone numbers. With target_mode, other modes remain independently assignable.\n\nOmitting target_mode preserves the original behavior of excluding every assigned number."
       operationId: "available_targets"
       security:
         - APIKeyHeader: []
@@ -7033,6 +7112,16 @@ paths:
               - "2024-01-01T00:00:00Z"
             title: "End Datetime"
           description: "The end datetime for filtering results"
+        - name: "target_mode"
+          in: "query"
+          required: false
+          schema:
+            anyOf:
+              - $ref: "#/components/schemas/TargetModes"
+              - type: "null"
+            description: "Exclude assignments in this mode only. Omit to exclude all assigned numbers."
+            title: "Target Mode"
+          description: "Exclude assignments in this mode only. Omit to exclude all assigned numbers."
       responses:
         "200":
           description: "Successful Response"
@@ -11222,6 +11311,11 @@ components:
         - "Perseus"
         - "Stella"
         - "Wyatt - Seasoned Mentor"
+        - "Wyatt - Seasoned Mentor v4"
+        - "Jarnathan - Confident and Versatile v4"
+        - "Jessica - Playful, Bright, Warm v4"
+        - "Flint - Deep, Raspy, and Warm v4"
+        - "Lauren - Friendly, Comforting and Soft v4"
         - "Florence - Atmospheric Storyteller"
         - "Finley - Articulate Anchor"
         - "Sawyer - Midnight Storyteller"
@@ -11254,6 +11348,7 @@ components:
         - "Chirp 3 HD"
         - "eleven_flash_v2_5"
         - "eleven_turbo_v2_5"
+        - "eleven_v4_turbo"
         - "Neural2"
         - "Standard"
         - "Studio"
@@ -11297,6 +11392,11 @@ components:
         - "elevenlabs:Sarah"
         - "elevenlabs:Will"
         - "elevenlabs:Wyatt-Seasoned_Mentor"
+        - "elevenlabs:Wyatt-Seasoned_Mentor;model:eleven_v4_turbo"
+        - "elevenlabs:Jarnathan-Confident_and_Versatile;model:eleven_v4_turbo"
+        - "elevenlabs:Jessica-Playful__Bright__Warm;model:eleven_v4_turbo"
+        - "elevenlabs:Flint-Deep__Raspy__and_Warm;model:eleven_v4_turbo"
+        - "elevenlabs:Lauren-Friendly__Comforting_and_Soft;model:eleven_v4_turbo"
         - "elevenlabs:Florence-Atmospheric_Storyteller"
         - "elevenlabs:Finley-Articulate_Anchor"
         - "elevenlabs:Sawyer-Midnight_Storyteller"
@@ -11606,7 +11706,7 @@ components:
         - "channel_name"
         - "target"
       title: "AvailableTarget"
-      description: "An available organization-level channel target (i.e., one for which a channel target has not\nbeen created in the current suborg)."
+      description: "An available organization-level channel target (i.e., one for which a channel target has not\nbeen created in the current suborg for the requested mode)."
     AvailableTargetProperties:
       type: "string"
       enum:
@@ -11622,7 +11722,7 @@ components:
           title: "Batch Id"
           description: "Unique ID for conversation batch"
           examples:
-            - "20261203.9"
+            - "20261204.9"
         campaign_id:
           type: "integer"
           title: "Campaign Id"
@@ -11637,7 +11737,7 @@ components:
           title: "Expires On"
           description: "Timestamp of batch expiration"
           examples:
-            - "2026-12-04T00:00:00Z"
+            - "2026-12-05T00:00:00Z"
         paused:
           anyOf:
             - type: "boolean"
@@ -11706,7 +11806,7 @@ components:
           title: "Created At"
           description: "Timestamp of batch creation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         deleted_at:
           anyOf:
             - type: "string"
@@ -11715,7 +11815,7 @@ components:
           title: "Deleted At"
           description: "Timestamp of batch deletion"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         deleted_reason:
           anyOf:
             - type: "string"
@@ -11732,7 +11832,7 @@ components:
           title: "Last Updated At"
           description: "Timestamp of last change to batch"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -13172,7 +13272,7 @@ components:
           title: "Batch Id"
           description: "Unique ID for conversation batch"
           examples:
-            - "20261203.9"
+            - "20261204.9"
         campaign_id:
           type: "integer"
           title: "Campaign Id"
@@ -13187,7 +13287,7 @@ components:
           title: "Expires On"
           description: "Timestamp of batch expiration"
           examples:
-            - "2026-12-04T00:00:00Z"
+            - "2026-12-05T00:00:00Z"
         paused:
           anyOf:
             - type: "boolean"
@@ -13256,7 +13356,7 @@ components:
           title: "Created At"
           description: "Timestamp of batch creation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         deleted_at:
           anyOf:
             - type: "string"
@@ -13265,7 +13365,7 @@ components:
           title: "Deleted At"
           description: "Timestamp of batch deletion"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         deleted_reason:
           anyOf:
             - type: "string"
@@ -13282,7 +13382,7 @@ components:
           title: "Last Updated At"
           description: "Timestamp of last change to batch"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -13310,7 +13410,7 @@ components:
           title: "Batch Id"
           description: "Unique ID for conversation batch"
           examples:
-            - "20261203.9"
+            - "20261204.9"
         campaign_id:
           type: "integer"
           title: "Campaign Id"
@@ -13325,7 +13425,7 @@ components:
           title: "Expires On"
           description: "Timestamp of batch expiration"
           examples:
-            - "2026-12-04T00:00:00Z"
+            - "2026-12-05T00:00:00Z"
         paused:
           anyOf:
             - type: "boolean"
@@ -13461,7 +13561,7 @@ components:
           title: "Created At"
           description: "Timestamp of request creation"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         sent_at:
           anyOf:
             - type: "string"
@@ -13470,7 +13570,7 @@ components:
           title: "Sent At"
           description: "Timestamp at which request was sent"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         attempt_count:
           type: "integer"
           title: "Attempt Count"
@@ -16547,14 +16647,14 @@ components:
           title: "Created At"
           description: "Timestamp at which insight upload folder was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp at which insight upload folder was last updated"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -17346,14 +17446,14 @@ components:
           title: "Created At"
           description: "Timestamp of at which insight tool configuration was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp at which insight tool configuration was last updated"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -17431,14 +17531,14 @@ components:
           title: "Created At"
           description: "Timestamp of at which insight tool configuration was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp at which insight tool configuration was last updated"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -17743,14 +17843,14 @@ components:
           title: "Started At"
           description: "Timestamp at which the most recent processing attempt started"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         created_at:
           type: "string"
           format: "date-time"
           title: "Created At"
           description: "Timestamp at which the execution row was created (i.e. when the work was queued)"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         event_type:
           anyOf:
             - type: "string"
@@ -17893,7 +17993,7 @@ components:
           title: "Start Datetime"
           description: "Target session timestamp the workflow (backfill) should start. An empty value indicates start on activation - live sessions only"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         end_datetime:
           anyOf:
             - type: "string"
@@ -17902,7 +18002,7 @@ components:
           title: "End Datetime"
           description: "Target session timestamp the workflow (backfill) should end. An empty value indicates no end, i.e., include live sessions until deactivation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
       type: "object"
       required:
         - "name"
@@ -17978,7 +18078,7 @@ components:
           title: "Start Datetime"
           description: "Target session timestamp the workflow (backfill) should start. An empty value indicates start on activation - live sessions only"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         end_datetime:
           anyOf:
             - type: "string"
@@ -17987,7 +18087,7 @@ components:
           title: "End Datetime"
           description: "Target session timestamp the workflow (backfill) should end. An empty value indicates no end, i.e., include live sessions until deactivation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         id:
           type: "integer"
           title: "Id"
@@ -18032,14 +18132,14 @@ components:
           title: "Created At"
           description: "Timestamp at which the insight workflow was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp of most recent update to the insight workflow"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -18054,7 +18154,7 @@ components:
           title: "Last Folder Upload At"
           description: "Timestamp of the most recent file upload to any folder associated with this workflow (null for non-upload workflows or until a file has been uploaded)"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
       type: "object"
       required:
         - "name"
@@ -18148,7 +18248,7 @@ components:
           title: "Start Datetime"
           description: "Target session timestamp the workflow (backfill) should start. An empty value indicates start on activation - live sessions only"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         end_datetime:
           anyOf:
             - type: "string"
@@ -18157,7 +18257,7 @@ components:
           title: "End Datetime"
           description: "Target session timestamp the workflow (backfill) should end. An empty value indicates no end, i.e., include live sessions until deactivation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         id:
           type: "integer"
           title: "Id"
@@ -18202,14 +18302,14 @@ components:
           title: "Created At"
           description: "Timestamp at which the insight workflow was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp of most recent update to the insight workflow"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -18224,7 +18324,7 @@ components:
           title: "Last Folder Upload At"
           description: "Timestamp of the most recent file upload to any folder associated with this workflow (null for non-upload workflows or until a file has been uploaded)"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
       type: "object"
       required:
         - "name"
@@ -18305,14 +18405,14 @@ components:
           title: "Created At"
           description: "Timestamp at which insight upload folder was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp at which insight upload folder was last updated"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -18471,14 +18571,14 @@ components:
           title: "Created At"
           description: "Timestamp at which insight tool result was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp at which insight tool result was last updated"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         upload_file_metadata:
           title: "Upload File Metadata"
           description: "Metadata associated with the uploaded file"
@@ -18571,7 +18671,7 @@ components:
           title: "Start Time"
           description: "Start time of the uploaded file"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
         end_time:
           anyOf:
             - type: "string"
@@ -18580,7 +18680,7 @@ components:
           title: "End Time"
           description: "End time of the uploaded file"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         error_message:
           anyOf:
             - type: "string"
@@ -18609,7 +18709,7 @@ components:
           title: "Created At"
           description: "Timestamp at which insight upload file was created"
           examples:
-            - "2026-12-02T00:00:00Z"
+            - "2026-12-03T00:00:00Z"
       type: "object"
       required:
         - "id"
@@ -21443,14 +21543,14 @@ components:
           title: "Created At"
           description: "Timestamp of campaign creation"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         updated_at:
           type: "string"
           format: "date-time"
           title: "Updated At"
           description: "Timestamp of campaign update"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         last_updated_by:
           type: "string"
           title: "Last Updated By"
@@ -23699,6 +23799,30 @@ components:
         - "tool_calls"
         - "timestamp"
       title: "SessionMessage"
+    SessionNotYetAvailableResponse:
+      properties:
+        code:
+          type: "string"
+          const: "SESSION_NOT_YET_AVAILABLE"
+          title: "Code"
+          default: "SESSION_NOT_YET_AVAILABLE"
+        detail:
+          type: "string"
+          title: "Detail"
+          default: "Session details are still processing. Retry after the indicated delay."
+        session_id:
+          type: "string"
+          title: "Session Id"
+        retry_after_seconds:
+          type: "integer"
+          minimum: 1.0
+          title: "Retry After Seconds"
+          description: "Minimum retry delay, matching Retry-After. Included for CLI/script callers that retain the JSON body but not response headers."
+          default: 2
+      type: "object"
+      required:
+        - "session_id"
+      title: "SessionNotYetAvailableResponse"
     SessionProperties:
       type: "string"
       enum:
@@ -24023,6 +24147,213 @@ components:
         - "udp"
       title: "SipTransport"
       description: "The transport protocol to use for the SIP endpoint."
+    SmsMessagingService:
+      properties:
+        sid:
+          type: "string"
+          title: "Sid"
+        name:
+          type: "string"
+          title: "Name"
+        brand_status:
+          type: "string"
+          title: "Brand Status"
+        campaign_status:
+          type: "string"
+          title: "Campaign Status"
+        registration_ready:
+          type: "boolean"
+          title: "Registration Ready"
+        inbound_compatible:
+          type: "boolean"
+          title: "Inbound Compatible"
+        purchase_ready:
+          type: "boolean"
+          title: "Purchase Ready"
+          default: true
+        single_sender:
+          type: "boolean"
+          title: "Single Sender"
+          default: false
+      type: "object"
+      required:
+        - "sid"
+        - "name"
+        - "brand_status"
+        - "campaign_status"
+        - "registration_ready"
+        - "inbound_compatible"
+      title: "SmsMessagingService"
+    SmsPendingPurchase:
+      properties:
+        purchase_id:
+          type: "string"
+          format: "uuid"
+          title: "Purchase Id"
+        phone_number:
+          type: "string"
+          title: "Phone Number"
+        area_code:
+          type: "string"
+          title: "Area Code"
+        friendly_name:
+          type: "string"
+          title: "Friendly Name"
+        messaging_service_sid:
+          type: "string"
+          title: "Messaging Service Sid"
+      type: "object"
+      required:
+        - "purchase_id"
+        - "phone_number"
+        - "area_code"
+        - "friendly_name"
+        - "messaging_service_sid"
+      title: "SmsPendingPurchase"
+    SmsPhoneNumber:
+      properties:
+        sid:
+          type: "string"
+          title: "Sid"
+        phone_number:
+          type: "string"
+          title: "Phone Number"
+        friendly_name:
+          type: "string"
+          title: "Friendly Name"
+        sms_capable:
+          type: "boolean"
+          title: "Sms Capable"
+        inbound_configured:
+          type: "boolean"
+          title: "Inbound Configured"
+        messaging_service_sid:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Messaging Service Sid"
+        sms_target_id:
+          anyOf:
+            - type: "integer"
+            - type: "null"
+          title: "Sms Target Id"
+      type: "object"
+      required:
+        - "sid"
+        - "phone_number"
+        - "friendly_name"
+        - "sms_capable"
+        - "inbound_configured"
+      title: "SmsPhoneNumber"
+    SmsSetupOptions:
+      properties:
+        services:
+          items:
+            $ref: "#/components/schemas/SmsMessagingService"
+          type: "array"
+          title: "Services"
+        numbers:
+          items:
+            $ref: "#/components/schemas/SmsPhoneNumber"
+          type: "array"
+          title: "Numbers"
+        pending_purchase:
+          anyOf:
+            - $ref: "#/components/schemas/SmsPendingPurchase"
+            - type: "null"
+      type: "object"
+      required:
+        - "services"
+        - "numbers"
+      title: "SmsSetupOptions"
+    SmsSetupRecovery:
+      properties:
+        phone_number:
+          type: "string"
+          title: "Phone Number"
+        reason:
+          type: "string"
+          const: "service_changed"
+          title: "Reason"
+          default: "service_changed"
+        ownership_retained:
+          type: "boolean"
+          const: true
+          title: "Ownership Retained"
+          default: true
+      type: "object"
+      required:
+        - "phone_number"
+      title: "SmsSetupRecovery"
+    SmsSetupRequest:
+      properties:
+        source:
+          type: "string"
+          enum:
+            - "existing"
+            - "new"
+          title: "Source"
+        purchase_id:
+          anyOf:
+            - type: "string"
+              format: "uuid"
+            - type: "null"
+          title: "Purchase Id"
+        purchase_action:
+          type: "string"
+          enum:
+            - "buy"
+            - "check"
+          title: "Purchase Action"
+          default: "check"
+        phone_number:
+          anyOf:
+            - type: "string"
+              pattern: "^\\+1\\d{10}$"
+            - type: "null"
+          title: "Phone Number"
+        friendly_name:
+          type: "string"
+          maxLength: 64
+          title: "Friendly Name"
+          default: ""
+        area_code:
+          anyOf:
+            - type: "string"
+              pattern: "^[2-9]\\d{2}$"
+            - type: "null"
+          title: "Area Code"
+        messaging_service_sid:
+          type: "string"
+          pattern: "^MG[0-9a-fA-F]{32}$"
+          title: "Messaging Service Sid"
+      type: "object"
+      required:
+        - "source"
+        - "messaging_service_sid"
+      title: "SmsSetupRequest"
+    SmsSetupResponse:
+      properties:
+        phone_number:
+          type: "string"
+          title: "Phone Number"
+        configuration_ready:
+          type: "boolean"
+          title: "Configuration Ready"
+          default: false
+        blocker:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Blocker"
+        setup_recovery:
+          anyOf:
+            - $ref: "#/components/schemas/SmsSetupRecovery"
+            - type: "null"
+      type: "object"
+      required:
+        - "phone_number"
+      title: "SmsSetupResponse"
     StaticToolParameter:
       properties:
         name:
@@ -26854,14 +27185,14 @@ components:
           title: "Analyzed At"
           description: "When the workflow execution started processing this file; null while the row is still PENDING"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         queued_at:
           type: "string"
           format: "date-time"
           title: "Queued At"
           description: "When the file was queued for this workflow"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         status:
           type: "string"
           title: "Status"
@@ -26938,14 +27269,14 @@ components:
           title: "Analyzed At"
           description: "When the workflow execution started processing this session; null while the row is still PENDING"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         queued_at:
           type: "string"
           format: "date-time"
           title: "Queued At"
           description: "When the session was queued for this workflow"
           examples:
-            - "2026-12-03T00:00:00Z"
+            - "2026-12-04T00:00:00Z"
         status:
           type: "string"
           title: "Status"

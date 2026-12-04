@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .availabletargetproperties import AvailableTargetProperties
 from .orderbydirection import OrderByDirection
+from .targetmodes import TargetModes
 from pydantic import model_serializer
 from syllable_sdk.types import (
     BaseModel,
@@ -38,6 +39,8 @@ class AvailableTargetsRequestTypedDict(TypedDict):
     r"""The start datetime for filtering results"""
     end_datetime: NotRequired[Nullable[str]]
     r"""The end datetime for filtering results"""
+    target_mode: NotRequired[Nullable[TargetModes]]
+    r"""Exclude assignments in this mode only. Omit to exclude all assigned numbers."""
 
 
 class AvailableTargetsRequest(BaseModel):
@@ -95,6 +98,12 @@ class AvailableTargetsRequest(BaseModel):
     ] = UNSET
     r"""The end datetime for filtering results"""
 
+    target_mode: Annotated[
+        OptionalNullable[TargetModes],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = UNSET
+    r"""Exclude assignments in this mode only. Omit to exclude all assigned numbers."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -111,6 +120,7 @@ class AvailableTargetsRequest(BaseModel):
                 "fields",
                 "start_datetime",
                 "end_datetime",
+                "target_mode",
             ]
         )
         nullable_fields = set(
@@ -121,6 +131,7 @@ class AvailableTargetsRequest(BaseModel):
                 "fields",
                 "start_datetime",
                 "end_datetime",
+                "target_mode",
             ]
         )
         exclude_none = current_exclude_none()
