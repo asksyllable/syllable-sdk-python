@@ -24,6 +24,7 @@ class Targets(BaseSDK):
         fields: OptionalNullable[Iterable[models.AvailableTargetProperties]] = UNSET,
         start_datetime: OptionalNullable[str] = UNSET,
         end_datetime: OptionalNullable[str] = UNSET,
+        target_mode: OptionalNullable[models.TargetModes] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -31,7 +32,9 @@ class Targets(BaseSDK):
     ) -> models.ListResponseAvailableTarget:
         r"""Available Targets List
 
-        List the available phone numbers
+        List available phone numbers. With target_mode, other modes remain independently assignable.
+
+        Omitting target_mode preserves the original behavior of excluding every assigned number.
 
         :param page: The page number from which to start (0-based)
         :param limit: The maximum number of items to return
@@ -42,6 +45,7 @@ class Targets(BaseSDK):
         :param fields: The fields to include in the response
         :param start_datetime: The start datetime for filtering results
         :param end_datetime: The end datetime for filtering results
+        :param target_mode: Exclude assignments in this mode only. Omit to exclude all assigned numbers.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -73,6 +77,7 @@ class Targets(BaseSDK):
             ),
             start_datetime=start_datetime,
             end_datetime=end_datetime,
+            target_mode=target_mode,
         )
 
         req = self._build_request(
@@ -146,6 +151,7 @@ class Targets(BaseSDK):
         fields: OptionalNullable[Iterable[models.AvailableTargetProperties]] = UNSET,
         start_datetime: OptionalNullable[str] = UNSET,
         end_datetime: OptionalNullable[str] = UNSET,
+        target_mode: OptionalNullable[models.TargetModes] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -153,7 +159,9 @@ class Targets(BaseSDK):
     ) -> models.ListResponseAvailableTarget:
         r"""Available Targets List
 
-        List the available phone numbers
+        List available phone numbers. With target_mode, other modes remain independently assignable.
+
+        Omitting target_mode preserves the original behavior of excluding every assigned number.
 
         :param page: The page number from which to start (0-based)
         :param limit: The maximum number of items to return
@@ -164,6 +172,7 @@ class Targets(BaseSDK):
         :param fields: The fields to include in the response
         :param start_datetime: The start datetime for filtering results
         :param end_datetime: The end datetime for filtering results
+        :param target_mode: Exclude assignments in this mode only. Omit to exclude all assigned numbers.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -195,6 +204,7 @@ class Targets(BaseSDK):
             ),
             start_datetime=start_datetime,
             end_datetime=end_datetime,
+            target_mode=target_mode,
         )
 
         req = self._build_request_async(

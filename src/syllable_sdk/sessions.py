@@ -305,7 +305,7 @@ class Sessions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.Session:
+    ) -> models.SessionGetByIDResponse:
         r"""Get A Single Session By Id
 
         :param session_id:
@@ -372,13 +372,22 @@ class Sessions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.Session, http_res)
+            return models.SessionGetByIDResponse(
+                result=unmarshal_json_response(models.Session, http_res), headers={}
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return models.SessionGetByIDResponse(
+                result=unmarshal_json_response(
+                    models.SessionNotYetAvailableResponse, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
                 errors.HTTPValidationErrorData, http_res
             )
             raise errors.HTTPValidationError(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -395,7 +404,7 @@ class Sessions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.Session:
+    ) -> models.SessionGetByIDResponse:
         r"""Get A Single Session By Id
 
         :param session_id:
@@ -462,13 +471,22 @@ class Sessions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.Session, http_res)
+            return models.SessionGetByIDResponse(
+                result=unmarshal_json_response(models.Session, http_res), headers={}
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return models.SessionGetByIDResponse(
+                result=unmarshal_json_response(
+                    models.SessionNotYetAvailableResponse, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
                 errors.HTTPValidationErrorData, http_res
             )
             raise errors.HTTPValidationError(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

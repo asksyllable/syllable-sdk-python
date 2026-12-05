@@ -258,6 +258,14 @@ if TYPE_CHECKING:
         ChannelsTwilioNumbersUpdateRequest,
         ChannelsTwilioNumbersUpdateRequestTypedDict,
     )
+    from .channels_twilio_sms_setup_optionsop import (
+        ChannelsTwilioSmsSetupOptionsRequest,
+        ChannelsTwilioSmsSetupOptionsRequestTypedDict,
+    )
+    from .channels_twilio_sms_setupop import (
+        ChannelsTwilioSmsSetupRequest,
+        ChannelsTwilioSmsSetupRequestTypedDict,
+    )
     from .channelservices import ChannelServices
     from .channeltargetcreaterequest import (
         ChannelTargetCreateRequest,
@@ -1383,6 +1391,10 @@ if TYPE_CHECKING:
     from .session_get_by_idop import (
         SessionGetByIDRequest,
         SessionGetByIDRequestTypedDict,
+        SessionGetByIDResponse,
+        SessionGetByIDResponseResult,
+        SessionGetByIDResponseResultTypedDict,
+        SessionGetByIDResponseTypedDict,
     )
     from .session_label_get_by_idop import (
         SessionLabelGetByIDRequest,
@@ -1420,6 +1432,10 @@ if TYPE_CHECKING:
     from .sessionlabelcreate import SessionLabelCreate, SessionLabelCreateTypedDict
     from .sessionlabelproperties import SessionLabelProperties
     from .sessionmessage import SessionMessage, SessionMessageTypedDict
+    from .sessionnotyetavailableresponse import (
+        SessionNotYetAvailableResponse,
+        SessionNotYetAvailableResponseTypedDict,
+    )
     from .sessionproperties import SessionProperties
     from .sessionrecordingresponse import (
         SessionRecordingResponse,
@@ -1455,6 +1471,18 @@ if TYPE_CHECKING:
     from .sipendpoint import SipEndpoint, SipEndpointTypedDict
     from .siptransfermode import SipTransferMode
     from .siptransport import SipTransport
+    from .smsmessagingservice import SmsMessagingService, SmsMessagingServiceTypedDict
+    from .smspendingpurchase import SmsPendingPurchase, SmsPendingPurchaseTypedDict
+    from .smsphonenumber import SmsPhoneNumber, SmsPhoneNumberTypedDict
+    from .smssetupoptions import SmsSetupOptions, SmsSetupOptionsTypedDict
+    from .smssetuprecovery import SmsSetupRecovery, SmsSetupRecoveryTypedDict
+    from .smssetuprequest import (
+        PurchaseAction,
+        SmsSetupRequest,
+        SmsSetupRequestTypedDict,
+        SourceEnum,
+    )
+    from .smssetupresponse import SmsSetupResponse, SmsSetupResponseTypedDict
     from .statictoolparameter import StaticToolParameter, StaticToolParameterTypedDict
     from .statictoolparametertype import StaticToolParameterType
     from .step import (
@@ -1895,6 +1923,10 @@ __all__ = [
     "ChannelsTwilioNumbersListRequestTypedDict",
     "ChannelsTwilioNumbersUpdateRequest",
     "ChannelsTwilioNumbersUpdateRequestTypedDict",
+    "ChannelsTwilioSmsSetupOptionsRequest",
+    "ChannelsTwilioSmsSetupOptionsRequestTypedDict",
+    "ChannelsTwilioSmsSetupRequest",
+    "ChannelsTwilioSmsSetupRequestTypedDict",
     "CommunicationBatch",
     "CommunicationBatchInput",
     "CommunicationBatchInputTypedDict",
@@ -2567,6 +2599,7 @@ __all__ = [
     "PronunciationsCsvUploadResponseTypedDict",
     "Prose",
     "ProseTypedDict",
+    "PurchaseAction",
     "ReasoningEffort",
     "ReasoningEndpoint",
     "ReasoningToolMode",
@@ -2639,6 +2672,10 @@ __all__ = [
     "SessionFullSummaryGetByIDRequestTypedDict",
     "SessionGetByIDRequest",
     "SessionGetByIDRequestTypedDict",
+    "SessionGetByIDResponse",
+    "SessionGetByIDResponseResult",
+    "SessionGetByIDResponseResultTypedDict",
+    "SessionGetByIDResponseTypedDict",
     "SessionID",
     "SessionIDTypedDict",
     "SessionLabel",
@@ -2654,6 +2691,8 @@ __all__ = [
     "SessionLatencyGetByIDRequestTypedDict",
     "SessionMessage",
     "SessionMessageTypedDict",
+    "SessionNotYetAvailableResponse",
+    "SessionNotYetAvailableResponseTypedDict",
     "SessionProperties",
     "SessionRecordingResponse",
     "SessionRecordingResponseTypedDict",
@@ -2692,7 +2731,22 @@ __all__ = [
     "SipEndpointTypedDict",
     "SipTransferMode",
     "SipTransport",
+    "SmsMessagingService",
+    "SmsMessagingServiceTypedDict",
+    "SmsPendingPurchase",
+    "SmsPendingPurchaseTypedDict",
+    "SmsPhoneNumber",
+    "SmsPhoneNumberTypedDict",
+    "SmsSetupOptions",
+    "SmsSetupOptionsTypedDict",
+    "SmsSetupRecovery",
+    "SmsSetupRecoveryTypedDict",
+    "SmsSetupRequest",
+    "SmsSetupRequestTypedDict",
+    "SmsSetupResponse",
+    "SmsSetupResponseTypedDict",
     "Source",
+    "SourceEnum",
     "SourceTypedDict",
     "StartEnum",
     "StaticToolParameter",
@@ -3068,6 +3122,10 @@ _dynamic_imports: dict[str, str] = {
     "ChannelsTwilioNumbersListRequestTypedDict": ".channels_twilio_numbers_listop",
     "ChannelsTwilioNumbersUpdateRequest": ".channels_twilio_numbers_updateop",
     "ChannelsTwilioNumbersUpdateRequestTypedDict": ".channels_twilio_numbers_updateop",
+    "ChannelsTwilioSmsSetupOptionsRequest": ".channels_twilio_sms_setup_optionsop",
+    "ChannelsTwilioSmsSetupOptionsRequestTypedDict": ".channels_twilio_sms_setup_optionsop",
+    "ChannelsTwilioSmsSetupRequest": ".channels_twilio_sms_setupop",
+    "ChannelsTwilioSmsSetupRequestTypedDict": ".channels_twilio_sms_setupop",
     "ChannelServices": ".channelservices",
     "ChannelTargetCreateRequest": ".channeltargetcreaterequest",
     "ChannelTargetCreateRequestTypedDict": ".channeltargetcreaterequest",
@@ -3813,6 +3871,10 @@ _dynamic_imports: dict[str, str] = {
     "SessionFullSummaryGetByIDRequestTypedDict": ".session_full_summary_get_by_idop",
     "SessionGetByIDRequest": ".session_get_by_idop",
     "SessionGetByIDRequestTypedDict": ".session_get_by_idop",
+    "SessionGetByIDResponse": ".session_get_by_idop",
+    "SessionGetByIDResponseResult": ".session_get_by_idop",
+    "SessionGetByIDResponseResultTypedDict": ".session_get_by_idop",
+    "SessionGetByIDResponseTypedDict": ".session_get_by_idop",
     "SessionLabelGetByIDRequest": ".session_label_get_by_idop",
     "SessionLabelGetByIDRequestTypedDict": ".session_label_get_by_idop",
     "SessionLabelsListRequest": ".session_labels_listop",
@@ -3840,6 +3902,8 @@ _dynamic_imports: dict[str, str] = {
     "SessionLabelProperties": ".sessionlabelproperties",
     "SessionMessage": ".sessionmessage",
     "SessionMessageTypedDict": ".sessionmessage",
+    "SessionNotYetAvailableResponse": ".sessionnotyetavailableresponse",
+    "SessionNotYetAvailableResponseTypedDict": ".sessionnotyetavailableresponse",
     "SessionProperties": ".sessionproperties",
     "SessionRecordingResponse": ".sessionrecordingresponse",
     "SessionRecordingResponseTypedDict": ".sessionrecordingresponse",
@@ -3869,6 +3933,22 @@ _dynamic_imports: dict[str, str] = {
     "SipEndpointTypedDict": ".sipendpoint",
     "SipTransferMode": ".siptransfermode",
     "SipTransport": ".siptransport",
+    "SmsMessagingService": ".smsmessagingservice",
+    "SmsMessagingServiceTypedDict": ".smsmessagingservice",
+    "SmsPendingPurchase": ".smspendingpurchase",
+    "SmsPendingPurchaseTypedDict": ".smspendingpurchase",
+    "SmsPhoneNumber": ".smsphonenumber",
+    "SmsPhoneNumberTypedDict": ".smsphonenumber",
+    "SmsSetupOptions": ".smssetupoptions",
+    "SmsSetupOptionsTypedDict": ".smssetupoptions",
+    "SmsSetupRecovery": ".smssetuprecovery",
+    "SmsSetupRecoveryTypedDict": ".smssetuprecovery",
+    "PurchaseAction": ".smssetuprequest",
+    "SmsSetupRequest": ".smssetuprequest",
+    "SmsSetupRequestTypedDict": ".smssetuprequest",
+    "SourceEnum": ".smssetuprequest",
+    "SmsSetupResponse": ".smssetupresponse",
+    "SmsSetupResponseTypedDict": ".smssetupresponse",
     "StaticToolParameter": ".statictoolparameter",
     "StaticToolParameterTypedDict": ".statictoolparameter",
     "StaticToolParameterType": ".statictoolparametertype",

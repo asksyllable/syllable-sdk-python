@@ -98,7 +98,7 @@ with SyllableSDK(
 
 ### Response
 
-**[models.Session](../../models/session.md)**
+**[models.SessionGetByIDResponse](../../models/sessiongetbyidresponse.md)**
 
 ### Errors
 

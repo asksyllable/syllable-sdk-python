@@ -10,6 +10,8 @@ Operations related to setting up phone numbers in Twilio for use in           ch
 * [add](#add) - Add Twilio Number
 * [update](#update) - Update Twilio Number
 * [list](#list) - List Twilio Phone Numbers
+* [channels_twilio_sms_setup_options](#channels_twilio_sms_setup_options) - Sms Setup Options
+* [channels_twilio_sms_setup](#channels_twilio_sms_setup) - Sms Setup
 
 ## channels_twilio_numbers_a2p_compliance_check
 
@@ -178,6 +180,92 @@ with SyllableSDK(
 ### Response
 
 **[models.TwilioListNumbersResponse](../../models/twiliolistnumbersresponse.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+
+## channels_twilio_sms_setup_options
+
+Sms Setup Options
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="channels_twilio_sms_setup_options" method="get" path="/api/v1/channels/twilio/{channel_id}/sms-setup" -->
+```python
+import os
+from syllable_sdk import SyllableSDK
+
+
+with SyllableSDK(
+    api_key_header=os.getenv("SYLLABLESDK_API_KEY_HEADER"),
+) as ss_client:
+
+    res = ss_client.channels.twilio.numbers.channels_twilio_sms_setup_options(channel_id=709681)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `channel_id`                                                        | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.SmsSetupOptions](../../models/smssetupoptions.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.HTTPValidationError | 422                        | application/json           |
+| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+
+## channels_twilio_sms_setup
+
+Sms Setup
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="channels_twilio_sms_setup" method="post" path="/api/v1/channels/twilio/{channel_id}/sms-setup" -->
+```python
+import os
+from syllable_sdk import SyllableSDK, models
+
+
+with SyllableSDK(
+    api_key_header=os.getenv("SYLLABLESDK_API_KEY_HEADER"),
+) as ss_client:
+
+    res = ss_client.channels.twilio.numbers.channels_twilio_sms_setup(channel_id=553163, sms_setup_request={
+        "source": models.SourceEnum.NEW,
+        "messaging_service_sid": "<id>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `channel_id`                                                        | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `sms_setup_request`                                                 | [models.SmsSetupRequest](../../models/smssetuprequest.md)           | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.SmsSetupResponse](../../models/smssetupresponse.md)**
 
 ### Errors
 

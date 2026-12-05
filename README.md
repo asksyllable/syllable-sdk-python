@@ -303,6 +303,8 @@ with SyllableSDK(
 * [add](docs/sdks/numbers/README.md#add) - Add Twilio Number
 * [update](docs/sdks/numbers/README.md#update) - Update Twilio Number
 * [list](docs/sdks/numbers/README.md#list) - List Twilio Phone Numbers
+* [channels_twilio_sms_setup_options](docs/sdks/numbers/README.md#channels_twilio_sms_setup_options) - Sms Setup Options
+* [channels_twilio_sms_setup](docs/sdks/numbers/README.md#channels_twilio_sms_setup) - Sms Setup
 
 ### [ConversationConfig](docs/sdks/conversationconfig/README.md)
 
@@ -731,17 +733,17 @@ with SyllableSDK(
 
 
 **Inherit from [`SyllableSDKError`](./src/syllable_sdk/errors/syllablesdkerror.py)**:
-* [`AgentErrorResponse`](./src/syllable_sdk/errors/agenterrorresponse.py): Applicable to 4 of 209 methods.*
-* [`CustomMessageErrorResponse`](./src/syllable_sdk/errors/custommessageerrorresponse.py): Applicable to 4 of 209 methods.*
-* [`PromptReasoningErrorResponse`](./src/syllable_sdk/errors/promptreasoningerrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 2 of 209 methods.*
-* [`PromptSchemaValidationErrorResponse`](./src/syllable_sdk/errors/promptschemavalidationerrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 2 of 209 methods.*
-* [`SessionLabelsListBadRequestError`](./src/syllable_sdk/errors/sessionlabelslistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 209 methods.*
-* [`SessionsListBadRequestError`](./src/syllable_sdk/errors/sessionslistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 209 methods.*
-* [`DirectoryMemberListBadRequestError`](./src/syllable_sdk/errors/directorymemberlistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 209 methods.*
-* [`BatchFileCheckResultError`](./src/syllable_sdk/errors/batchfilecheckresulterror.py): Results of the check of a batch file. The check runs before any request is created. Status code `400`. Applicable to 1 of 209 methods.*
-* [`OutboundCampaignListBadRequestError`](./src/syllable_sdk/errors/outboundcampaignlistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 209 methods.*
-* [`SessionSummaryErrorResponse`](./src/syllable_sdk/errors/sessionsummaryerrorresponse.py): Summary service unavailable or returned an invalid response. Applicable to 1 of 209 methods.*
-* [`GatewayTimeoutError`](./src/syllable_sdk/errors/gatewaytimeouterror.py): The request timed out. Status code `504`. Applicable to 1 of 209 methods.*
+* [`AgentErrorResponse`](./src/syllable_sdk/errors/agenterrorresponse.py): Applicable to 4 of 211 methods.*
+* [`CustomMessageErrorResponse`](./src/syllable_sdk/errors/custommessageerrorresponse.py): Applicable to 4 of 211 methods.*
+* [`PromptReasoningErrorResponse`](./src/syllable_sdk/errors/promptreasoningerrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 2 of 211 methods.*
+* [`PromptSchemaValidationErrorResponse`](./src/syllable_sdk/errors/promptschemavalidationerrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 2 of 211 methods.*
+* [`SessionLabelsListBadRequestError`](./src/syllable_sdk/errors/sessionlabelslistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 211 methods.*
+* [`SessionsListBadRequestError`](./src/syllable_sdk/errors/sessionslistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 211 methods.*
+* [`DirectoryMemberListBadRequestError`](./src/syllable_sdk/errors/directorymemberlistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 211 methods.*
+* [`BatchFileCheckResultError`](./src/syllable_sdk/errors/batchfilecheckresulterror.py): Results of the check of a batch file. The check runs before any request is created. Status code `400`. Applicable to 1 of 211 methods.*
+* [`OutboundCampaignListBadRequestError`](./src/syllable_sdk/errors/outboundcampaignlistbadrequesterror.py): Bad request, including malformed datetime query parameters. Status code `400`. Applicable to 1 of 211 methods.*
+* [`SessionSummaryErrorResponse`](./src/syllable_sdk/errors/sessionsummaryerrorresponse.py): Summary service unavailable or returned an invalid response. Applicable to 1 of 211 methods.*
+* [`GatewayTimeoutError`](./src/syllable_sdk/errors/gatewaytimeouterror.py): The request timed out. Status code `504`. Applicable to 1 of 211 methods.*
 * [`ResponseValidationError`](./src/syllable_sdk/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

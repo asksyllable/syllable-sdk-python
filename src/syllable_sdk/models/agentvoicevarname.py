@@ -36,6 +36,21 @@ class AgentVoiceVarName(str, Enum):
     ELEVENLABS_SARAH = "elevenlabs:Sarah"
     ELEVENLABS_WILL = "elevenlabs:Will"
     ELEVENLABS_WYATT_SEASONED_MENTOR = "elevenlabs:Wyatt-Seasoned_Mentor"
+    ELEVENLABS_WYATT_SEASONED_MENTOR_MODEL_ELEVEN_V4_TURBO = (
+        "elevenlabs:Wyatt-Seasoned_Mentor;model:eleven_v4_turbo"
+    )
+    ELEVENLABS_JARNATHAN_CONFIDENT_AND_VERSATILE_MODEL_ELEVEN_V4_TURBO = (
+        "elevenlabs:Jarnathan-Confident_and_Versatile;model:eleven_v4_turbo"
+    )
+    ELEVENLABS_JESSICA_PLAYFUL_BRIGHT_WARM_MODEL_ELEVEN_V4_TURBO = (
+        "elevenlabs:Jessica-Playful__Bright__Warm;model:eleven_v4_turbo"
+    )
+    ELEVENLABS_FLINT_DEEP_RASPY_AND_WARM_MODEL_ELEVEN_V4_TURBO = (
+        "elevenlabs:Flint-Deep__Raspy__and_Warm;model:eleven_v4_turbo"
+    )
+    ELEVENLABS_LAUREN_FRIENDLY_COMFORTING_AND_SOFT_MODEL_ELEVEN_V4_TURBO = (
+        "elevenlabs:Lauren-Friendly__Comforting_and_Soft;model:eleven_v4_turbo"
+    )
     ELEVENLABS_FLORENCE_ATMOSPHERIC_STORYTELLER = (
         "elevenlabs:Florence-Atmospheric_Storyteller"
     )

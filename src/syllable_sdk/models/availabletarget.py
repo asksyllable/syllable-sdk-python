@@ -15,7 +15,7 @@ from typing_extensions import TypedDict
 
 class AvailableTargetTypedDict(TypedDict):
     r"""An available organization-level channel target (i.e., one for which a channel target has not
-    been created in the current suborg).
+    been created in the current suborg for the requested mode).
     """
 
     organization_id: int
@@ -30,7 +30,7 @@ class AvailableTargetTypedDict(TypedDict):
 
 class AvailableTarget(BaseModel):
     r"""An available organization-level channel target (i.e., one for which a channel target has not
-    been created in the current suborg).
+    been created in the current suborg for the requested mode).
     """
 
     organization_id: int
