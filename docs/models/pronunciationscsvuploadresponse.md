@@ -1,6 +1,6 @@
 # PronunciationsCsvUploadResponse
 
-Placeholder response returned after accepting a pronunciations CSV upload.
+Metadata and row warnings for an accepted pronunciations CSV upload.
 
 
 ## Fields
@@ -12,3 +12,4 @@ Placeholder response returned after accepting a pronunciations CSV upload.
 | `entries`                                                            | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
 | `uploaded_at`                                                        | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | N/A                                                                  |
 | `uploaded_by`                                                        | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `warnings`                                                           | List[*str*]                                                          | :heavy_minus_sign:                                                   | Non-blocking CSV row warnings.                                       |
