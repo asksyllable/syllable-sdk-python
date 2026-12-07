@@ -10,22 +10,24 @@ from syllable_sdk.types import (
     serialize_with_info,
 )
 from syllable_sdk.types.basemodel import current_filtered_dump
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class PronunciationsCsvUploadResponseTypedDict(TypedDict):
-    r"""Placeholder response returned after accepting a pronunciations CSV upload."""
+    r"""Metadata and row warnings for an accepted pronunciations CSV upload."""
 
     revision: int
     hash: str
     entries: int
     uploaded_by: str
     uploaded_at: NotRequired[datetime]
+    warnings: NotRequired[List[str]]
+    r"""Non-blocking CSV row warnings."""
 
 
 class PronunciationsCsvUploadResponse(BaseModel):
-    r"""Placeholder response returned after accepting a pronunciations CSV upload."""
+    r"""Metadata and row warnings for an accepted pronunciations CSV upload."""
 
     revision: int
 
@@ -37,12 +39,15 @@ class PronunciationsCsvUploadResponse(BaseModel):
 
     uploaded_at: Optional[datetime] = None
 
+    warnings: Optional[List[str]] = None
+    r"""Non-blocking CSV row warnings."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["uploaded_at"])
+        optional_fields = set(["uploaded_at", "warnings"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

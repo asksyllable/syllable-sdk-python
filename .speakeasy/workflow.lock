@@ -2,8 +2,8 @@ speakeasyVersion: 1.813.4
 sources:
     SyllableSDK:
         sourceNamespace: syllable-sdk-oas
-        sourceRevisionDigest: sha256:01dbe7644847c301fc85e4a580f3c57ce22835fae51c9a0d858eee4f0c56ed08
-        sourceBlobDigest: sha256:d8192d4db32f8f72e8ff463b6302b688d3a931f4b1ca2453d2cda94c1a26ffd6
+        sourceRevisionDigest: sha256:b89f033430c9390539da92b6e945ceff2a06dfa2bf9b6f6bc0d6005a33aa2b34
+        sourceBlobDigest: sha256:a3d960f8ef504f93ce4bd09d091c838743e03bfb65040a0b2db8cc359b37a784
         tags:
             - latest
             - 0.0.3
@@ -11,10 +11,10 @@ targets:
     syllable-sdk:
         source: SyllableSDK
         sourceNamespace: syllable-sdk-oas
-        sourceRevisionDigest: sha256:01dbe7644847c301fc85e4a580f3c57ce22835fae51c9a0d858eee4f0c56ed08
-        sourceBlobDigest: sha256:d8192d4db32f8f72e8ff463b6302b688d3a931f4b1ca2453d2cda94c1a26ffd6
+        sourceRevisionDigest: sha256:b89f033430c9390539da92b6e945ceff2a06dfa2bf9b6f6bc0d6005a33aa2b34
+        sourceBlobDigest: sha256:a3d960f8ef504f93ce4bd09d091c838743e03bfb65040a0b2db8cc359b37a784
         codeSamplesNamespace: code-samples-python-sdk-syllable-sdk-oas-code-samples
-        codeSamplesRevisionDigest: sha256:69066c1c560353a7036386285f9ebc7234f4754252bb63fc0e4d4f91edb0577f
+        codeSamplesRevisionDigest: sha256:d045534fc45bea765a967f08536e6d690df4b2902a038944587cb0159b8c3766
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
