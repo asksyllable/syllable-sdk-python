@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: a3e2761c-0979-427e-b940-b6de6c04cc0d
 management:
-  docChecksum: 695a99c47b909ec24b256dd1f304440f
+  docChecksum: e0c866ae61fa3475e5234b48125e8ef5
   docVersion: 0.0.3
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.50.47
-  configChecksum: 41f307a065d3ebbb54a8c159d1921279
+  releaseVersion: 0.50.48
+  configChecksum: 45529dd167d4a34393b6d7f41c5df069
   repoURL: https://github.com/asksyllable/syllable-sdk-python.git
   installationURL: https://github.com/asksyllable/syllable-sdk-python.git
   published: true
 persistentEdits:
-  generation_id: 2cbdfd6c-de52-422c-8393-75e8f134b1f9
-  pristine_commit_hash: 59d050cd56f4adc8e1dfb319c1ec3fc5812e307e
-  pristine_tree_hash: 70c30faee615372b40d685367089cc516cb279b2
+  generation_id: 3bfe3ab9-968d-4d31-9ffa-75f48b65f72c
+  pristine_commit_hash: 556c06aaf2507ce1841e6647153698225e3ec637
+  pristine_tree_hash: ade7a26973eb851affe08f91bf2e52b99830c128
 features:
   python:
     additionalDependencies: 1.1.0
@@ -232,8 +232,8 @@ trackedFiles:
     pristine_git_object: e12631cb130dbc8459fcb1f01ea4946a634a6bdd
   docs/models/agentvoicedisplayname.md:
     id: a58d24650c14
-    last_write_checksum: sha1:395d8592f28b5c57ad0fb021fe7c262bc11bb733
-    pristine_git_object: f076f2e167b9759c480357333fe25562f2258301
+    last_write_checksum: sha1:2e17510d9b0d4af25431ddd5dc702123d567ad23
+    pristine_git_object: 848cce72f9a0a767e6122846d0f0c46885f5bd7a
   docs/models/agentvoicegender.md:
     id: 89c54bd7737d
     last_write_checksum: sha1:5b6fec4b9c61202d929698829fa3af3c5fbcb6d9
@@ -244,8 +244,8 @@ trackedFiles:
     pristine_git_object: 8bd51528ea106619222969b6da89f0c974cb0ba1
   docs/models/agentvoicevarname.md:
     id: ca8523fb485a
-    last_write_checksum: sha1:3d60306d7b3db876053bfedd2a4804f61b8611f4
-    pristine_git_object: 6c96804fc50ac3984cd2b6ac4bf902008ad180d6
+    last_write_checksum: sha1:00698dac6b52ab814bfe0efb021d1e8b76d1566c
+    pristine_git_object: bf6ca65eb1783680c1d4c2ad0a80af2855462f2b
   docs/models/agentwaitsound.md:
     id: c2d1f308fa5c
     last_write_checksum: sha1:a9fbde6ffcca302a24eb5c94c990fd1983d56fb4
@@ -2968,8 +2968,8 @@ trackedFiles:
     pristine_git_object: 6a3b01908092d3349be5058c4d36fe09f3f97a8a
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:a2c7b26dc60248b0a524282594983642ddbfe771
-    pristine_git_object: f5f4b1a12168f9bf41487547af0ad9dd45db6f08
+    last_write_checksum: sha1:e2c5f1c6a8e2d93e3b939d04ef79099a386779eb
+    pristine_git_object: a2ff2a10b7a29e9a4dfcd94452ca7e5f0cc8badb
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:cec8e8c8fba65adb2ad99346339c685c598aa40b
@@ -2996,8 +2996,8 @@ trackedFiles:
     pristine_git_object: 132885676dc1885890d1c8a13bd01fcfcb8e3fbc
   src/syllable_sdk/_version.py:
     id: a33ca20e5830
-    last_write_checksum: sha1:f3726985fbe2964c63312f5d66187209d193e990
-    pristine_git_object: 87a35d420d895893da97d1d75684e51fde9a1c37
+    last_write_checksum: sha1:5dc2d03d001275d0e241fa0eec06fbfac5a76e0a
+    pristine_git_object: 165deb08459b8813673ccdcc2b2a1dc31d403e3b
   src/syllable_sdk/agents.py:
     id: 7af75e678b89
     last_write_checksum: sha1:4dd0abac730991493b90e1e6f618ff77d7ca3d7f
@@ -3248,8 +3248,8 @@ trackedFiles:
     pristine_git_object: ae84bb26eaee57c43ab8a0a7db5d8119eaa460df
   src/syllable_sdk/models/agentvoicedisplayname.py:
     id: 67f9cb1fa22f
-    last_write_checksum: sha1:80ace10d3cf45424028d22bb45891d78ad66bafa
-    pristine_git_object: 7a6e256a35af3d0363d82be8474fe41edadd71e8
+    last_write_checksum: sha1:59adf2d29568c06ce1c9f486ff7c3daa78422663
+    pristine_git_object: b470ced58120b9e3884f53af488cfd917bb1749c
   src/syllable_sdk/models/agentvoicegender.py:
     id: cf81df9f4289
     last_write_checksum: sha1:7cf4e66c5528c1f2d9b8888e0747f487b009c2f8
@@ -3260,8 +3260,8 @@ trackedFiles:
     pristine_git_object: 73d1da41b9bce70d58cfa21fec65ffeed41c252b
   src/syllable_sdk/models/agentvoicevarname.py:
     id: 652a8274bcc3
-    last_write_checksum: sha1:d1962bc0b65d02dd44cd99c0c6ebcb2903df0d43
-    pristine_git_object: fdd70d1e29fdfb07e8a1cc2de1b2a5bb33ef1558
+    last_write_checksum: sha1:33785430bb58af036189bb6d014f869bd50411f9
+    pristine_git_object: 9875c691fb48741e3b0e051b00d7ee2a4ca0e5fd
   src/syllable_sdk/models/agentwaitsound.py:
     id: c5fb43420990
     last_write_checksum: sha1:6054923fe1a0b4ade9eed5cfe1eed2912d0e08fe
@@ -7659,9 +7659,7 @@ examples:
           application/json: {}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Python SDK Changes:
-  * `syllable_sdk.pronunciations.pronunciations_upload_csv()`:  `response.warnings` **Added**
+releaseNotes: "## Python SDK Changes:\n* `syllable_sdk.channels.targets.update()`:  `response.agent.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.language_groups.create()`: \n  *  `request.language_configs[].voice_display_name` **Changed**\n  *  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.agents.update()`:  `response.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.language_groups.list()`:  `response.items[].language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.agents.agent_get_available_voices()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `syllable_sdk.channels.targets.list()`:  `response.items[].agent.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.channels.targets.create()`:  `response.agent.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.channels.targets.get_by_id()`:  `response.agent.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.agents.create()`:  `response.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.agents.list()`:  `response.items[].language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.agents.get_by_id()`:  `response.language_group.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.language_groups.update()`: \n  *  `request.language_configs[].voice_display_name` **Changed**\n  *  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.language_groups.get_by_id()`:  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.voice_groups.get_by_id()`:  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.voice_groups.list()`:  `response.items[].language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.voice_groups.create()`: \n  *  `request.language_configs[].voice_display_name` **Changed**\n  *  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.voice_groups.update()`: \n  *  `request.language_configs[].voice_display_name` **Changed**\n  *  `response.language_configs[].voice_display_name` **Changed** (Breaking ⚠️)\n* `syllable_sdk.language_groups.language_groups_create_voice_sample()`: \n  *  `request.voice_display_name` **Changed**\n* `syllable_sdk.voice_groups.voice_groups_create_voice_sample()`: \n  *  `request.voice_display_name` **Changed**\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
