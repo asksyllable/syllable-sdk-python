@@ -233,6 +233,9 @@ class AgentVoiceVarName(str, Enum):
     WAVENET_MALE_ES_US_CHIRP3_HD_UMBRIEL = "wavenet:male/es-US-Chirp3-HD-Umbriel"
     WAVENET_MALE_TH_TH_CHIRP3_HD_UMBRIEL = "wavenet:male/th-TH-Chirp3-HD-Umbriel"
     WAVENET_MALE_VI_VN_CHIRP3_HD_UMBRIEL = "wavenet:male/vi-VN-Chirp3-HD-Umbriel"
+    WAVENET_FEMALE_YUE_HK_CHIRP3_HD_VINDEMIATRIX = (
+        "wavenet:female/yue-HK-Chirp3-HD-Vindemiatrix"
+    )
     WAVENET_FEMALE_EN_US_CHIRP3_HD_VINDEMIATRIX = (
         "wavenet:female/en-US-Chirp3-HD-Vindemiatrix"
     )
@@ -259,6 +262,9 @@ class AgentVoiceVarName(str, Enum):
     )
     WAVENET_FEMALE_ES_US_CHIRP3_HD_VINDEMIATRIX = (
         "wavenet:female/es-US-Chirp3-HD-Vindemiatrix"
+    )
+    WAVENET_FEMALE_SW_KE_CHIRP3_HD_VINDEMIATRIX = (
+        "wavenet:female/sw-KE-Chirp3-HD-Vindemiatrix"
     )
     WAVENET_FEMALE_TH_TH_CHIRP3_HD_VINDEMIATRIX = (
         "wavenet:female/th-TH-Chirp3-HD-Vindemiatrix"

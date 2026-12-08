@@ -167,6 +167,7 @@ value = AgentVoiceDisplayName.ACHERNAR_ENGLISH_
 | `UMBRIEL_SPANISH_`                        | Umbriel (Spanish)                         |
 | `UMBRIEL_THAI_`                           | Umbriel (Thai)                            |
 | `UMBRIEL_VIETNAMESE_`                     | Umbriel (Vietnamese)                      |
+| `VINDEMIATRIX_CANTONESE_`                 | Vindemiatrix (Cantonese)                  |
 | `VINDEMIATRIX_ENGLISH_`                   | Vindemiatrix (English)                    |
 | `VINDEMIATRIX_GUJARATI_`                  | Vindemiatrix (Gujarati)                   |
 | `VINDEMIATRIX_ARABIC_`                    | Vindemiatrix (Arabic)                     |
@@ -176,6 +177,7 @@ value = AgentVoiceDisplayName.ACHERNAR_ENGLISH_
 | `VINDEMIATRIX_KOREAN_`                    | Vindemiatrix (Korean)                     |
 | `VINDEMIATRIX_MANDARIN_`                  | Vindemiatrix (Mandarin)                   |
 | `VINDEMIATRIX_SPANISH_`                   | Vindemiatrix (Spanish)                    |
+| `VINDEMIATRIX_SWAHILI_`                   | Vindemiatrix (Swahili)                    |
 | `VINDEMIATRIX_THAI_`                      | Vindemiatrix (Thai)                       |
 | `VINDEMIATRIX_VIETNAMESE_`                | Vindemiatrix (Vietnamese)                 |
 | `VI_VN_NEURAL2_A`                         | vi-VN-Neural2-A                           |
