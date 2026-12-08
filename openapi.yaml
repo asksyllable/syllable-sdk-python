@@ -6440,7 +6440,7 @@ paths:
                 title: "bytes"
                 format: "binary"
         "504":
-          description: "Recording storage timed out while looking up the recording or reading its first chunk."
+          description: "Recording storage did not respond before the lookup deadline"
           headers:
             Retry-After:
               description: "Seconds to wait before retrying the recording download"
