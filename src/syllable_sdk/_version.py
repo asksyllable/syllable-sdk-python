@@ -3,10 +3,10 @@
 import importlib.metadata
 
 __title__: str = "syllable-sdk"
-__version__: str = "0.50.58"
+__version__: str = "0.50.59"
 __openapi_doc_version__: str = "0.0.3"
 __gen_version__: str = "2.973.6"
-__user_agent__: str = "speakeasy-sdk/python 0.50.58 2.973.6 0.0.3 syllable-sdk"
+__user_agent__: str = "speakeasy-sdk/python 0.50.59 2.973.6 0.0.3 syllable-sdk"
 
 try:
     if __package__ is not None:
